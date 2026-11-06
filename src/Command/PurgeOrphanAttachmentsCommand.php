@@ -2,8 +2,8 @@
 
 namespace App\Command;
 
+use App\Domain\Images\AttachmentHelper;
 use App\Repository\AttachmentRepository;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
@@ -14,7 +14,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 )]
 readonly class PurgeOrphanAttachmentsCommand
 {
-    public function __construct(private EntityManagerInterface $em, private AttachmentRepository $repository)
+    public function __construct(private AttachmentHelper $helper, private AttachmentRepository $repository)
     {
     }
 
@@ -34,8 +34,7 @@ readonly class PurgeOrphanAttachmentsCommand
         $io->note(sprintf('%s Attachment linked to no track will be deleted, continue ?', count($attachments)));
 
         foreach ($attachments as $attachment) {
-            $this->em->remove($attachment);
+            $this->helper->delete($attachment); // ponytail: also deletes stored files, the old purge leaked them
         }
-        $this->em->flush();
     }
 }

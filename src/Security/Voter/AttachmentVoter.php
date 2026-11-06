@@ -25,6 +25,12 @@ final class AttachmentVoter extends Voter
     #[\Override]
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool
     {
-        return $this->authorizationChecker->isGranted($attribute, $subject->getTrack());
+        $track = $subject->getTrack();
+        // Published tracks are public, including to anonymous visitors (who the track voter refuses).
+        if (Constants::VIEW === $attribute && $track && $track->isValidated() && !$track->isRejected() && !$track->isDisabled() && !$track->isDraft()) {
+            return true;
+        }
+
+        return $this->authorizationChecker->isGranted($attribute, $track);
     }
 }
