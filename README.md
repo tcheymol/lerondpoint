@@ -8,7 +8,7 @@ Ce site internet met en lumière une mémoire vivante du mouvement des Gilets ja
 
 ## Prerequisits
 
-* PHP 8.4 installed globally on the machine (or see .php-version file for updated version)
+* PHP 8.5 installed globally on the machine (or see .php-version file for updated version)
 * Minio installed globally on the machine (`brew install minio` for mac)
 * Symfony Cli installed globally on the machine [https://symfony.com/download](https://symfony.com/download)
 * Nothing else (SGBD is sqlite)

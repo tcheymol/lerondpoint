@@ -25,3 +25,10 @@ deploy:
 
 test:
 	@$(PHP_UNIT)
+
+# ponytail: mirrors the CI setup steps (.github/workflows/symfony.yml)
+test-db:
+	rm -f var/data.test.db
+	php bin/console doctrine:mig:mig -n --env=test
+	php bin/console app:enable-app --env=test
+	php bin/console app:load-data --all --env=test

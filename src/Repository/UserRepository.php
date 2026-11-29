@@ -37,13 +37,16 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     /** @return User[] */
     public function findModerators(): array
     {
-        return $this->createQueryBuilder('u')
+        /** @var User[] $moderators */
+        $moderators = $this->createQueryBuilder('u')
             ->andWhere('u.roles LIKE :roleModerator OR u.roles LIKE :roleAdmin')
             ->setParameter('roleModerator', '%ROLE_MODERATOR%')
             ->setParameter('roleAdmin', '%ROLE_ADMIN%')
             ->orderBy('u.username', 'ASC')
             ->getQuery()
             ->getResult();
+
+        return $moderators;
     }
 
     public function loadUserByIdentifier(string $identifier): ?UserInterface
