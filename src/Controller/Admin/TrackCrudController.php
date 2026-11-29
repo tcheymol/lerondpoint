@@ -2,9 +2,7 @@
 
 namespace App\Controller\Admin;
 
-use App\Entity\Attachment;
 use App\Entity\Track;
-use Doctrine\Common\Collections\Collection;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
@@ -14,14 +12,9 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\CollectionField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
-use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator;
 
 class TrackCrudController extends AbstractCrudController
 {
-    public function __construct(private readonly AdminUrlGenerator $adminUrlGenerator)
-    {
-    }
-
     #[\Override]
     public static function getEntityFqcn(): string
     {
@@ -51,12 +44,5 @@ class TrackCrudController extends AbstractCrudController
         yield AssociationField::new('validatedBy')->hideOnForm();
         yield AssociationField::new('rejectedBy')->hideOnForm();
         yield CollectionField::new('attachments')->hideOnForm();
-    }
-
-    private function formatAttachments(Collection $value, Track $track): string
-    {
-        return implode('<br/>', $track->getAttachments()
-            ->map(fn (Attachment $attachment) => $this->formatAttachment($attachment))
-            ->toArray());
     }
 }
