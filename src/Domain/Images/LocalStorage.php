@@ -4,7 +4,7 @@ namespace App\Domain\Images;
 
 use Symfony\Component\HttpFoundation\File\File;
 
-readonly class LocalStorage
+readonly class LocalStorage implements AttachmentStorage
 {
     public function __construct(private string $storageDir)
     {
@@ -21,6 +21,13 @@ readonly class LocalStorage
         }
 
         return $key;
+    }
+
+    public function download(string $key, string $destination): void
+    {
+        if (!copy($this->path($key), $destination)) {
+            throw new \RuntimeException(sprintf('Cannot read %s', $key));
+        }
     }
 
     /** Keys are UUIDs: anything else is refused, which also rules out path traversal. */

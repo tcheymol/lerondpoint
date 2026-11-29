@@ -6,7 +6,6 @@ use App\Entity\Attachment;
 use App\Repository\FeatureToggleRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
-use Reconnect\S3Bundle\Service\FlysystemS3Client;
 use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -16,7 +15,7 @@ readonly class AttachmentHelper
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private FlysystemS3Client $s3Adapter,
+        private S3Storage $s3Storage,
         private ThumbnailGenerator $thumbnailGenerator,
         private ImageManipulator $imageManipulator,
         private LoggerInterface $logger,
@@ -83,7 +82,7 @@ readonly class AttachmentHelper
             return $attachment->getPreviewUrl();
         }
         if (!$attachment->isLocal()) {
-            return $this->s3Adapter->getPreSignedUrl($attachment->getImageObjectId($size));
+            return $this->s3Storage->presignedUrl($attachment->getImageObjectId($size));
         }
 
         return $attachment->getImageObjectId($size)
@@ -96,25 +95,24 @@ readonly class AttachmentHelper
         return $this->featureToggleRepository->findOneBy(['name' => 'local_storage'])?->isEnabled() ? 'local' : 's3';
     }
 
+    private function storage(Attachment $attachment): AttachmentStorage
+    {
+        return $attachment->isLocal() ? $this->localStorage : $this->s3Storage;
+    }
+
     private function put(Attachment $attachment, File $file): string
     {
-        $key = UuidV4::v4()->toString();
-
-        return $attachment->isLocal() ? $this->localStorage->put($file, $key) : $this->s3Adapter->uploadFile($file, $key);
+        return $this->storage($attachment)->put($file, UuidV4::v4()->toString());
     }
 
     private function download(Attachment $attachment, string $key, string $destination): void
     {
-        if ($attachment->isLocal()) {
-            copy($this->localStorage->path($key), $destination);
-        } else {
-            $this->s3Adapter->downloadFile($key, $destination);
-        }
+        $this->storage($attachment)->download($key, $destination);
     }
 
     private function remove(Attachment $attachment, string $key): void
     {
-        $attachment->isLocal() ? $this->localStorage->delete($key) : $this->s3Adapter->deleteFile($key);
+        $this->storage($attachment)->delete($key);
     }
 
     /** @throws \Exception */
