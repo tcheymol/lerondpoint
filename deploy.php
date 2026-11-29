@@ -9,7 +9,7 @@ set('flush_cache_file_name', 'flush-cache.php');
 set('flush_cache_file_path', '{{current_path}}/public/{{flush_cache_file_name}}');
 
 add('shared_files', ['.env', 'var/data.db', 'config/secrets/prod/prod.decrypt.private.php']);
-add('shared_dirs', [ 'var/log',  'var/sessions',  'vendor/',  'public/bundles/']);
+add('shared_dirs', [ 'var/log',  'var/sessions',  'var/storage',  'vendor/',  'public/bundles/']);
 add('writable_dirs', []);
 
 // Hosts

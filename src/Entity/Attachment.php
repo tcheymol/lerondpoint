@@ -70,6 +70,9 @@ class Attachment implements BlameableInterface, \Stringable
     #[ORM\Column(nullable: true)]
     private ?int $position = null;
 
+    #[ORM\Column(length: 16, options: ['default' => 's3'])]
+    private string $storage = 's3';
+
     public function __toString(): string
     {
         return $this->objectId ?? '';
@@ -348,6 +351,18 @@ class Attachment implements BlameableInterface, \Stringable
     public function setVideoEmbed(?string $videoEmbed): static
     {
         $this->videoEmbed = $videoEmbed;
+
+        return $this;
+    }
+
+    public function isLocal(): bool
+    {
+        return 'local' === $this->storage;
+    }
+
+    public function setStorage(string $storage): static
+    {
+        $this->storage = $storage;
 
         return $this;
     }
