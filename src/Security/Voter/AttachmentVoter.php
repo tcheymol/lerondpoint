@@ -3,6 +3,7 @@
 namespace App\Security\Voter;
 
 use App\Entity\Attachment;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Vote;
@@ -11,8 +12,10 @@ use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 /** @extends Voter<string, Attachment> */
 final class AttachmentVoter extends Voter
 {
-    public function __construct(private readonly AuthorizationCheckerInterface $authorizationChecker)
-    {
+    public function __construct(
+        private readonly AuthorizationCheckerInterface $authorizationChecker,
+        private readonly RequestStack $requestStack,
+    ) {
     }
 
     #[\Override]
@@ -28,6 +31,10 @@ final class AttachmentVoter extends Voter
         $track = $subject->getTrack();
         // Published tracks are public, including to anonymous visitors (who the track voter refuses).
         if (Constants::VIEW === $attribute && $track && $track->isValidated() && !$track->isRejected() && !$track->isDisabled() && !$track->isDraft()) {
+            return true;
+        }
+        // Anonymous visitors create tracks too: the draft is theirs if its id is in their session (see TrackPersister::fetchSessionTrack()).
+        if (Constants::VIEW === $attribute && $track?->getId() && $track->getId() === $this->requestStack->getSession()->get('being-created-track-id')) {
             return true;
         }
 
