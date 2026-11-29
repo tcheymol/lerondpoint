@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=../schema.json
 asset_mapper:
+    excluded_patterns: ['**/assets/styles/*/_*.scss']
     # The paths to make available to the asset mapper.
     paths:
         - assets/
