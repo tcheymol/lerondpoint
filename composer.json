@@ -17,7 +17,7 @@
         "easycorp/easyadmin-bundle": "5.10.*",
         "embed/embed": "^4.4",
         "friendsofsymfony/ckeditor-bundle": "^2.6",
-        "gregwar/captcha-bundle": "^2.3",
+        "gregwar/captcha-bundle": "^3.0",
         "phpdocumentor/reflection-docblock": "6.0.*",
         "reconnect/s3bundle": "3.0.*",
         "symfony/asset": "8.2.*",
