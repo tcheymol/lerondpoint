@@ -27,7 +27,7 @@ return [
     '@geoapify/geocoder-autocomplete' => ['version' => '2.1.0'],
     '@glidejs/glide' => ['version' => '3.7.1'],
     '@hotwired/stimulus' => ['version' => '3.2.2'],
-    '@hotwired/turbo' => ['version' => '7.3.0'],
+    '@hotwired/turbo' => ['version' => '8.0.23'],
     '@popperjs/core' => ['version' => '2.11.8'],
     '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],
     '@transloadit/prettier-bytes' => ['version' => '0.3.5'],

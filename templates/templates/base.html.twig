@@ -3,6 +3,8 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        {# Turbo 8 prefetches links on hover; off so GET side-effect links (e.g. logout) never fire #}
+        <meta name="turbo-prefetch" content="false">
         <title>{% block title %}{{ 'HomeTitle'|trans }}{% endblock %}</title>
         <link rel="icon" href="{{ asset('jacket.png') }}">
         {% block stylesheets %}
