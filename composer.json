@@ -10,7 +10,7 @@
         "ext-iconv": "*",
         "ext-imagick": "*",
         "bjeavons/zxcvbn-php": "^1.4",
-        "deployer/deployer": "7.5.*",
+        "deployer/deployer": "8.0.*",
         "doctrine/doctrine-bundle": "3.2.*",
         "doctrine/doctrine-migrations-bundle": "4.0.*",
         "dragonmantank/cron-expression": "^3.4",
