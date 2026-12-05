@@ -37,6 +37,7 @@ class CollectiveType extends AbstractType
         ]);
     }
 
+    /** @param FormBuilderInterface<Collective|null> $builder */
     private function buildStep1(FormBuilderInterface $builder): void
     {
         $builder
@@ -67,6 +68,7 @@ class CollectiveType extends AbstractType
             ]);
     }
 
+    /** @param FormBuilderInterface<Collective|null> $builder */
     private function buildStep2(FormBuilderInterface $builder): void
     {
         $builder
@@ -80,6 +82,7 @@ class CollectiveType extends AbstractType
             ->add('state', HiddenType::class);
     }
 
+    /** @param FormBuilderInterface<Collective|null> $builder */
     private function buildStep3(FormBuilderInterface $builder): void
     {
         $builder->add('checkDisclaimerAcknowledged', CheckboxType::class, [

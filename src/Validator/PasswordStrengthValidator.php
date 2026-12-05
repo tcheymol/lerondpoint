@@ -17,7 +17,7 @@ class PasswordStrengthValidator extends ConstraintValidator
         $result = new Zxcvbn()->passwordStrength($value);
         $score = $result['score'];
 
-        if ($score < $constraint->minScore) {
+        if (is_int($score) && $score < $constraint->minScore) {
             $this->context->buildViolation($constraint->message)
                 ->setParameter('{{ score }}', $score)
                 ->addViolation();

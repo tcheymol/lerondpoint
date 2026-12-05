@@ -39,7 +39,7 @@ final class UserController extends AbstractController
     }
 
     #[IsGranted(Constants::EDIT, subject: 'user')]
-    #[Route('/user/{<\d+>}', name: 'app_user_delete', methods: ['POST'])]
+    #[Route('/user/{id<\d+>}', name: 'app_user_delete', methods: ['POST'])]
     public function delete(Request $request, User $user, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete'.$user->getId(), $request->getPayload()->getString('_token'))) {

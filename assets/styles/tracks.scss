@@ -75,36 +75,56 @@
     margin-right: 4px;
 }
 
-.glide__bullets {
-    max-height: 18px;
-    bottom: auto;
-    top: 2em;
-    .glide__bullet {
-        width: 18px;
-        height: 18px;
+.gallery__track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
 
-        &.glide__bullet--active {
-            background-color: $primary;
-        }
+    &::-webkit-scrollbar {
+        display: none;
     }
 }
 
-.glide__arrows {
-    .btn.btn-primary {
-        position: absolute;
-        display: block;
-        top: 50%;
-        z-index: 2;
-    }
-}
+.gallery__slide {
+    flex: 0 0 100%;
+    height: 100%;
+    scroll-snap-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-.glide {
-    li {
+    object {
         height: 100%;
-        object {
-            height: 100%;
-        }
     }
+}
+
+.gallery__bullets {
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.4rem;
+    z-index: 2;
+}
+
+.gallery__bullet {
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    border: 2px solid $dark;
+    border-radius: 50%;
+    background: $white;
+
+    &.active {
+        background: $primary;
+    }
+}
+
+.cursor-zoom-in {
+    cursor: zoom-in;
 }
 
 .create-track-media-tabs .nav-item .nav-link {

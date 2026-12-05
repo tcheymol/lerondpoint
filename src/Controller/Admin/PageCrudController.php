@@ -10,6 +10,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use FOS\CKEditorBundle\Form\Type\CKEditorType;
 
+/** @extends AbstractCrudController<Page> */
 class PageCrudController extends AbstractCrudController
 {
     #[\Override]

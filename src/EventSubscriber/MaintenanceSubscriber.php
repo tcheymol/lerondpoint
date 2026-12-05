@@ -11,7 +11,7 @@ use Symfony\Component\Routing\RouterInterface;
 
 readonly class MaintenanceSubscriber implements EventSubscriberInterface
 {
-    public const array WHITELISTED_ROUTES = ['/maintenance', '/login', '/_wdt', '/_profiler', '/_fragment'];
+    public const array WHITELISTED_ROUTES = ['/maintenance', '/home', '/login', '/_wdt', '/_profiler', '/_fragment'];
 
     public function __construct(
         private FeatureToggleRepository $repository,
@@ -27,7 +27,7 @@ readonly class MaintenanceSubscriber implements EventSubscriberInterface
             return;
         }
         $path = $event->getRequest()->getPathInfo();
-        if (array_any(self::WHITELISTED_ROUTES, fn ($route) => str_contains($path, (string) $route))) {
+        if (array_any(self::WHITELISTED_ROUTES, fn ($route) => str_contains($path, $route))) {
             return;
         }
 

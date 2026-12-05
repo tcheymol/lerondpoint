@@ -26,6 +26,10 @@ deploy:
 test:
 	@$(PHP_UNIT)
 
+# Needs the pcov or xdebug extension
+coverage:
+	@XDEBUG_MODE=coverage $(PHP_UNIT) --coverage-html var/coverage --coverage-text
+
 # ponytail: mirrors the CI setup steps (.github/workflows/symfony.yml)
 test-db:
 	rm -f var/data.test.db

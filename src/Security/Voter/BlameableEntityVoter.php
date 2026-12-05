@@ -19,7 +19,7 @@ final class BlameableEntityVoter extends Voter
     #[\Override]
     protected function supports(string $attribute, mixed $subject): bool
     {
-        return in_array($attribute, [Constants::EDIT, Constants::VIEW])
+        return in_array($attribute, [Constants::EDIT, Constants::VIEW], true)
             && $subject instanceof BlameableInterface;
     }
 

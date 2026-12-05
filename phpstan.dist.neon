@@ -1,9 +1,16 @@
 includes:
+    - phpstan-baseline.neon
     - vendor/phpstan/phpstan-symfony/extension.neon
     - vendor/phpstan/phpstan-symfony/rules.neon
+    - vendor/phpstan/phpstan-doctrine/extension.neon
+    - vendor/phpstan/phpstan-doctrine/rules.neon
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+    - vendor/phpstan/phpstan-phpunit/rules.neon
+    - vendor/phpstan/phpstan-strict-rules/rules.neon
+    - vendor/phpstan/phpstan-deprecation-rules/rules.neon
 
 parameters:
-    level: 9
+    level: max
     paths:
         - bin/
         - config/
@@ -11,6 +18,14 @@ parameters:
         - src/
         - tests/
     treatPhpDocTypesAsCertain: false
-    ignoreErrors:
-        - message: "#^Property App\\\\Entity\\\\.*\\:\\:\\$id \\(int\\|null\\) is never assigned int so it can be removed from the property type\\.$#"
-        - identifier: missingType.generics
+    symfony:
+        containerXmlPath: var/cache/dev/App_KernelDevDebugContainer.xml
+    doctrine:
+        objectManagerLoader: tests/object-manager.php
+    strictRules:
+        # ponytail: `if (!$user)` on nullable objects is idiomatic here, enable when the codebase moves to explicit null checks
+        booleansInConditions: false
+        # PHPUnit asserts are static but called as $this->assert*() by convention
+        dynamicCallOnStaticMethod: false
+        # `?: null` turns false or '' into null on purpose (Collection::first(), glob())
+        disallowedShortTernary: false

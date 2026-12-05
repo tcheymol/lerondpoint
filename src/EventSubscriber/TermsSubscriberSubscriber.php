@@ -23,7 +23,7 @@ readonly class TermsSubscriberSubscriber implements EventSubscriberInterface
         $acceptTermsRoutes = ['app_do_accept_terms', 'app_accept_terms'];
         $request = $event->getRequest();
 
-        if (in_array($request->attributes->get('_route'), $acceptTermsRoutes)) {
+        if (in_array($request->attributes->get('_route'), $acceptTermsRoutes, true)) {
             return;
         }
 
