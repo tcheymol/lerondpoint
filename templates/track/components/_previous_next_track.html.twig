@@ -1,7 +1,7 @@
 {% set previousTrackId = get_previous_track_id(track) %}
 {% set nextTrackId = get_next_track_id(track) %}
 {% set trackNumber = get_track_number(track) %}
-<div class="d-flex">
+<div class="d-flex justify-content-center justify-content-sm-start mt-3 mt-sm-0">
     {% if previousTrackId %}
         <a
                 href="{{ path('track_show', {id: previousTrackId}) }}"

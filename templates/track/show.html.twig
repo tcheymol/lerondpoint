@@ -10,6 +10,9 @@
             <div class="row h-100">
                 <div class="col-12 col-sm-7">
                     {{ include('track/components/glider/_glider.html.twig', {track}) }}
+                    {% if track.hasAttachments %}
+                        <p class="d-sm-none small text-center text-muted mt-2 mb-0">{{ 'ZoomHint'|trans }}</p>
+                    {% endif %}
                 </div>
                 <div class="col-12 col-sm-5 text-start pb-4">
                     {{ include('track/components/_previous_next_track.html.twig', {track}) }}

@@ -134,3 +134,17 @@
         font-size: 1.5rem;
     }
 }
+
+// Spinner behind an image until it has loaded.
+.gallery__slide:has(img.is-loading)::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 1.5rem);
+    left: calc(50% - 1.5rem);
+    width: 3rem;
+    height: 3rem;
+    border: 0.3em solid $primary;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spinner-border 0.75s linear infinite;
+}
