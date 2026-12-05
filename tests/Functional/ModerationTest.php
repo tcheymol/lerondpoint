@@ -2,9 +2,12 @@
 
 namespace App\Tests\Functional;
 
+use App\Command\NotifyAssigneesCommand;
 use App\Entity\RejectionCause;
 use App\Entity\Track;
 use App\Tests\Abstract\AuthenticatedWebTestCase;
+use Symfony\Component\Console\Tester\CommandTester;
+use Symfony\Component\Mime\Email;
 
 class ModerationTest extends AuthenticatedWebTestCase
 {
@@ -82,6 +85,7 @@ class ModerationTest extends AuthenticatedWebTestCase
 
         $this->request('POST', '/moderation/'.$track->getId().'/assign', ['assigned_to_id' => (string) $moderator->getId(), 'filter' => 'me']);
         $this->assertResponseRedirects('/moderation?filter=me');
+        $this->assertEmailCount(0);
         $this->assertSame($moderator->getId(), $this->reload($track)->getAssignedTo()?->getId());
 
         $this->request('POST', '/moderation/'.$track->getId().'/assign', ['assigned_to_id' => '']);
@@ -98,6 +102,8 @@ class ModerationTest extends AuthenticatedWebTestCase
 
         $this->assertResponseRedirects();
         $this->assertSame($other->getId(), $this->reload($track)->getAssignedTo()?->getId());
+        $this->assertEmailCount(1);
+        $this->assertEmailAddressContains($this->getMailerMessage() ?? $this->fail('No email sent'), 'To', (string) $other->getEmail());
     }
 
     public function testAssignToUnknownUserIs404(): void
@@ -108,6 +114,24 @@ class ModerationTest extends AuthenticatedWebTestCase
         $this->request('POST', '/moderation/'.$track->getId().'/assign', ['assigned_to_id' => '999999']);
 
         $this->assertResponseStatusCodeSame(404);
+    }
+
+    public function testNotifyAssigneesCommandMailsEachAssignee(): void
+    {
+        $track = $this->createPendingTrack();
+        $assignee = $this->createTestUser('modo-'.uniqid().'@example.com', ['ROLE_MODERATOR']);
+        $track->setAssignedTo($assignee);
+        $this->getEntityManager()->flush();
+
+        $tester = new CommandTester(static::getContainer()->get(NotifyAssigneesCommand::class));
+
+        $tester->execute(['--dry-run' => true]);
+        $this->assertEmailCount(0);
+
+        $tester->execute([]);
+        $tester->assertCommandIsSuccessful();
+        $recipients = array_map(fn ($m) => $m instanceof Email ? $m->getTo()[0]->getAddress() : null, $this->getMailerMessages());
+        $this->assertContains($assignee->getEmail(), $recipients);
     }
 
     private function createPendingTrack(): Track

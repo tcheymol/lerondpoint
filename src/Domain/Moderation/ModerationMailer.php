@@ -3,6 +3,7 @@
 namespace App\Domain\Moderation;
 
 use App\Entity\Track;
+use App\Entity\User;
 use App\Helper\AbstractMailer;
 use App\Helper\EmailHelper;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
@@ -31,6 +32,16 @@ readonly class ModerationMailer extends AbstractMailer
     {
         $email = $this->createRejectionEmail($track);
         $this->sendEmail($email, $track->getContactEmail());
+    }
+
+    public function assign(Track $track, User $assignee): void
+    {
+        $email = $this->emailHelper->createTemplatedEmail()
+            ->subject($this->translator->trans('TrackAssignedEmailSubject'))
+            ->htmlTemplate('moderation/track_assigned_email.html.twig')
+            ->context(['track' => $track])
+        ;
+        $this->sendEmail($email, $assignee->getEmail());
     }
 
     private function createCreationEmail(Track $track): TemplatedEmail
