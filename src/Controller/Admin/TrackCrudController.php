@@ -12,7 +12,9 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\CollectionField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\UrlField;
 
+/** @extends AbstractCrudController<Track> */
 class TrackCrudController extends AbstractCrudController
 {
     #[\Override]
@@ -38,7 +40,10 @@ class TrackCrudController extends AbstractCrudController
     {
         yield IdField::new('id')->hideOnForm();
         yield TextField::new('name');
+        yield AssociationField::new('kind');
+        yield UrlField::new('link')->hideOnForm();
         yield TextField::new('email')->hideOnForm();
+        yield BooleanField::new('draft')->renderAsSwitch(false)->hideOnForm();
         yield BooleanField::new('validated');
         yield BooleanField::new('rejected');
         yield AssociationField::new('validatedBy')->hideOnForm();

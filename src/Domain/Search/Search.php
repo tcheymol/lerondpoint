@@ -47,7 +47,7 @@ class Search
         $params = array_filter([
             'q'        => $this->text,
             'location' => $this->location,
-        ]);
+        ], static fn (?string $value): bool => null !== $value && '' !== $value);
 
         $params['sortBy'] = $this->sortBy;
 

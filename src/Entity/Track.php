@@ -346,6 +346,18 @@ class Track implements BlameableInterface
         return null !== $this->getPreviewUrl();
     }
 
+    // The link sits on the cover attachment, which can be an image when the track mixes images and a link.
+    public function getLink(): ?string
+    {
+        foreach ($this->attachments as $attachment) {
+            if ($attachment->getUrl()) {
+                return $attachment->getUrl();
+            }
+        }
+
+        return null;
+    }
+
     public function hasAttachments(): bool
     {
         return $this->getAttachments()->count() > 0;

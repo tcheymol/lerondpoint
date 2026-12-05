@@ -8,6 +8,7 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
+/** @extends AbstractType<NewsletterRegistration> */
 class NewsletterRegistrationForm extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void

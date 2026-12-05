@@ -109,8 +109,13 @@
         }
     },
     "require-dev": {
+        "dama/doctrine-test-bundle": "^8.8",
         "friendsofphp/php-cs-fixer": "3.*",
         "phpstan/phpstan": "2.*",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "phpstan/phpstan-doctrine": "^2.1",
+        "phpstan/phpstan-phpunit": "^2.1",
+        "phpstan/phpstan-strict-rules": "^2.1",
         "phpstan/phpstan-symfony": "2.*",
         "phpunit/phpunit": "^13.1",
         "rector/rector": "2.*",

@@ -21,9 +21,10 @@ jobs:
     #  To automatically get bug fixes and new Php versions for shivammathur/setup-php,
     # change this to (see https://github.com/shivammathur/setup-php#bookmark-versioning):
     # uses: shivammathur/setup-php@v2
-    - uses: shivammathur/setup-php@2cb9b829437ee246e9b3cac53555a39208ca6d28
+    - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
       with:
         php-version: '8.5'
+        coverage: xdebug
     - uses: actions/checkout@v4
     - name: Copy .env.test.local
       run: php -r "file_exists('.env.test.local') || copy('.env.test', '.env.local');"
@@ -50,4 +51,9 @@ jobs:
     - name: Execute tests (Unit and Feature tests) via PHPUnit
       env:
         DATABASE_URL: sqlite:///%kernel.project_dir%/var/data.test.db
-      run: php bin/phpunit
+      run: php bin/phpunit --coverage-text
+    # PHPStan reads the dev container XML (Symfony extension) and boots the dev kernel (Doctrine extension).
+    - name: Build the dev container
+      run: php bin/console cache:warmup --env=dev
+    - name: Static analysis via PHPStan
+      run: vendor/bin/phpstan analyse -c phpstan.dist.neon --memory-limit=-1 --no-progress

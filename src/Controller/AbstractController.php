@@ -9,6 +9,11 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 
 class AbstractController extends \Symfony\Bundle\FrameworkBundle\Controller\AbstractController
 {
+    /**
+     * @template T
+     *
+     * @param FormInterface<T> $form
+     */
     protected function isButtonClicked(FormInterface $form, string $formName): bool
     {
         if (!$form instanceof Form) {

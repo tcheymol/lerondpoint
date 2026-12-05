@@ -10,6 +10,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotCompromisedPassword;
 
+/** @extends AbstractType<mixed> */
 class RepeatedPasswordType extends AbstractType
 {
     public function configureOptions(OptionsResolver $resolver): void

@@ -2,6 +2,7 @@
 
 namespace App\Domain\Track;
 
+use App\Domain\Moderation\ModerationMailer;
 use App\Domain\Security\SessionAwareTrait;
 use App\Entity\Track;
 use App\Entity\User;
@@ -27,6 +28,7 @@ readonly class TrackPersister
         private AuthorizationCheckerInterface $authorizationChecker,
         private AttachmentRepository $attachmentRepository,
         private Security $security,
+        private ModerationMailer $moderationMailer,
     ) {
     }
 
@@ -78,6 +80,10 @@ readonly class TrackPersister
         $track->setAssignedTo($assignee);
         $track->setAssignedAt($assignee ? new \DateTimeImmutable() : null);
         $this->em->flush();
+
+        if ($assignee && $assignee !== $this->security->getUser()) {
+            $this->moderationMailer->assign($track, $assignee);
+        }
     }
 
     public function remove(Track $track): void

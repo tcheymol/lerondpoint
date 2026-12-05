@@ -131,7 +131,7 @@ readonly class LoadDataCommand
         } else {
             $entity = $io->choice('Entité : ', array_keys(self::ENTITIES), 0);
 
-            if (is_string($entity) && in_array($entity, array_keys(self::ENTITIES))) {
+            if (is_string($entity) && array_key_exists($entity, self::ENTITIES)) {
                 $entities = [$entity];
             } else {
                 $io->error('Entity not found');

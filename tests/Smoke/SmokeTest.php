@@ -107,6 +107,14 @@ class SmokeTest extends AuthenticatedWebTestCase
         $this->assertResponseRedirects('/admin/user');
     }
 
+    public function testAdminTrackIndexIsSuccessful(): void
+    {
+        $this->login('t-admin@g.c', ['ROLE_ADMIN']);
+        $this->request(Request::METHOD_GET, '/admin/track');
+
+        $this->assertResponseIsSuccessful();
+    }
+
     public static function adminUrlProvider(): \Generator
     {
         yield ['/admin'];

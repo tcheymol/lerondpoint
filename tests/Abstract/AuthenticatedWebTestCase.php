@@ -2,6 +2,8 @@
 
 namespace App\Tests\Abstract;
 
+use App\Entity\Collective;
+use App\Entity\Track;
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -66,11 +68,35 @@ class AuthenticatedWebTestCase extends WebTestCase
         return $user;
     }
 
+    public function createTrack(?User $author = null, bool $published = true): Track
+    {
+        $track = new Track()->setName('Track '.uniqid())->setDraft(!$published);
+        $track->setCreatedBy($author);
+        if ($published) {
+            $track->accept();
+        }
+
+        $em = $this->getEntityManager();
+        $em->persist($track);
+        $em->flush();
+
+        return $track;
+    }
+
+    public function createCollective(?User $owner = null): Collective
+    {
+        $collective = Collective::createQuick('Collective '.uniqid())->setOwner($owner);
+        $collective->accept();
+
+        $em = $this->getEntityManager();
+        $em->persist($collective);
+        $em->flush();
+
+        return $collective;
+    }
+
     public function getEntityManager(): EntityManagerInterface
     {
-        /** @var EntityManagerInterface $em */
-        $em = self::getContainer()->get(EntityManagerInterface::class);
-
-        return $em;
+        return self::getContainer()->get(EntityManagerInterface::class);
     }
 }

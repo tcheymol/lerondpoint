@@ -1,0 +1,391 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Parameter \#1 \$environment of class App\\Kernel constructor expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/index.php
+
+		-
+			message: '#^Property App\\Entity\\Action\:\:\$createdAt type mapping mismatch\: property can contain DateTimeImmutable\|null but database expects DateTimeImmutable\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Action.php
+
+		-
+			message: '#^Property App\\Entity\\Action\:\:\$disabled type mapping mismatch\: database can contain bool\|null but property expects bool\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Action.php
+
+		-
+			message: '#^Property App\\Entity\\Action\:\:\$name type mapping mismatch\: property can contain string\|null but database expects string\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Action.php
+
+		-
+			message: '#^Property App\\Entity\\Action\:\:\$updatedAt type mapping mismatch\: property can contain DateTimeImmutable\|null but database expects DateTimeImmutable\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Action.php
+
+		-
+			message: '#^Property App\\Entity\\Action\:\:\$validated type mapping mismatch\: database can contain bool\|null but property expects bool\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Action.php
+
+		-
+			message: '#^Property App\\Entity\\Attachment\:\:\$createdAt type mapping mismatch\: property can contain DateTimeImmutable\|null but database expects DateTimeImmutable\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Attachment.php
+
+		-
+			message: '#^Property App\\Entity\\Attachment\:\:\$disabled type mapping mismatch\: database can contain bool\|null but property expects bool\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Attachment.php
+
+		-
+			message: '#^Property App\\Entity\\Attachment\:\:\$extension type mapping mismatch\: property can contain string\|null but database expects string\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Attachment.php
+
+		-
+			message: '#^Property App\\Entity\\Attachment\:\:\$height type mapping mismatch\: database can contain int\|null but property expects string\|null\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Attachment.php
+
+		-
+			message: '#^Property App\\Entity\\Attachment\:\:\$size type mapping mismatch\: property can contain int\|null but database expects int\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Attachment.php
+
+		-
+			message: '#^Property App\\Entity\\Attachment\:\:\$updatedAt type mapping mismatch\: property can contain DateTimeImmutable\|null but database expects DateTimeImmutable\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Attachment.php
+
+		-
+			message: '#^Property App\\Entity\\Attachment\:\:\$validated type mapping mismatch\: database can contain bool\|null but property expects bool\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Attachment.php
+
+		-
+			message: '#^Property App\\Entity\\Attachment\:\:\$width type mapping mismatch\: database can contain int\|null but property expects string\|null\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Attachment.php
+
+		-
+			message: '#^Property App\\Entity\\Collective\:\:\$createdAt type mapping mismatch\: property can contain DateTimeImmutable\|null but database expects DateTimeImmutable\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Collective.php
+
+		-
+			message: '#^Property App\\Entity\\Collective\:\:\$disabled type mapping mismatch\: database can contain bool\|null but property expects bool\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Collective.php
+
+		-
+			message: '#^Property App\\Entity\\Collective\:\:\$name type mapping mismatch\: property can contain string\|null but database expects string\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Collective.php
+
+		-
+			message: '#^Property App\\Entity\\Collective\:\:\$shortDescription type mapping mismatch\: property can contain string\|null but database expects string\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Collective.php
+
+		-
+			message: '#^Property App\\Entity\\Collective\:\:\$updatedAt type mapping mismatch\: property can contain DateTimeImmutable\|null but database expects DateTimeImmutable\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Collective.php
+
+		-
+			message: '#^Property App\\Entity\\Collective\:\:\$validated type mapping mismatch\: database can contain bool\|null but property expects bool\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Collective.php
+
+		-
+			message: '#^Property App\\Entity\\FeatureToggle\:\:\$enabled type mapping mismatch\: property can contain bool\|null but database expects bool\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/FeatureToggle.php
+
+		-
+			message: '#^Property App\\Entity\\FeatureToggle\:\:\$name type mapping mismatch\: property can contain string\|null but database expects string\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/FeatureToggle.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATE_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATE_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 1
+			path: src/Entity/Invitation.php
+
+		-
+			message: '#^Property App\\Entity\\Invitation\:\:\$collective type mapping mismatch\: property can contain App\\Entity\\Collective\|null but database expects App\\Entity\\Collective\.$#'
+			identifier: doctrine.associationType
+			count: 1
+			path: src/Entity/Invitation.php
+
+		-
+			message: '#^Property App\\Entity\\Invitation\:\:\$date type mapping mismatch\: property can contain DateTimeInterface\|null but database expects DateTimeInterface\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Invitation.php
+
+		-
+			message: '#^Property App\\Entity\\Invitation\:\:\$invitedBy type mapping mismatch\: property can contain App\\Entity\\User\|null but database expects App\\Entity\\User\.$#'
+			identifier: doctrine.associationType
+			count: 1
+			path: src/Entity/Invitation.php
+
+		-
+			message: '#^Property App\\Entity\\NewsletterRegistration\:\:\$email type mapping mismatch\: property can contain string\|null but database expects string\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/NewsletterRegistration.php
+
+		-
+			message: '#^Property App\\Entity\\Page\:\:\$name type mapping mismatch\: property can contain string\|null but database expects string\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Page.php
+
+		-
+			message: '#^Property App\\Entity\\Page\:\:\$slug type mapping mismatch\: property can contain string\|null but database expects string\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Page.php
+
+		-
+			message: '#^Property App\\Entity\\Region\:\:\$name type mapping mismatch\: property can contain string\|null but database expects string\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Region.php
+
+		-
+			message: '#^Property App\\Entity\\RejectionCause\:\:\$name type mapping mismatch\: property can contain string\|null but database expects string\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/RejectionCause.php
+
+		-
+			message: '#^Property App\\Entity\\ResetPasswordRequest\:\:\$user type mapping mismatch\: property can contain App\\Entity\\User\|null but database expects App\\Entity\\User\.$#'
+			identifier: doctrine.associationType
+			count: 1
+			path: src/Entity/ResetPasswordRequest.php
+
+		-
+			message: '''
+				#^Access to property \$value of deprecated enum Doctrine\\Common\\Collections\\Order\:
+				use \\SortDirection instead$#
+			'''
+			identifier: property.deprecatedEnum
+			count: 1
+			path: src/Entity/Track.php
+
+		-
+			message: '''
+				#^Fetching class constant Ascending of deprecated enum Doctrine\\Common\\Collections\\Order\:
+				use \\SortDirection instead$#
+			'''
+			identifier: classConstant.deprecatedEnum
+			count: 1
+			path: src/Entity/Track.php
+
+		-
+			message: '#^Property App\\Entity\\Track\:\:\$createdAt type mapping mismatch\: property can contain DateTimeImmutable\|null but database expects DateTimeImmutable\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Track.php
+
+		-
+			message: '#^Property App\\Entity\\Track\:\:\$disabled type mapping mismatch\: database can contain bool\|null but property expects bool\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Track.php
+
+		-
+			message: '#^Property App\\Entity\\Track\:\:\$name type mapping mismatch\: property can contain string\|null but database expects string\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Track.php
+
+		-
+			message: '#^Property App\\Entity\\Track\:\:\$updatedAt type mapping mismatch\: property can contain DateTimeImmutable\|null but database expects DateTimeImmutable\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Track.php
+
+		-
+			message: '#^Property App\\Entity\\Track\:\:\$validated type mapping mismatch\: database can contain bool\|null but property expects bool\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Track.php
+
+		-
+			message: '#^Property App\\Entity\\TrackKind\:\:\$createdAt type mapping mismatch\: property can contain DateTimeImmutable\|null but database expects DateTimeImmutable\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/TrackKind.php
+
+		-
+			message: '#^Property App\\Entity\\TrackKind\:\:\$disabled type mapping mismatch\: database can contain bool\|null but property expects bool\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/TrackKind.php
+
+		-
+			message: '#^Property App\\Entity\\TrackKind\:\:\$name type mapping mismatch\: property can contain string\|null but database expects string\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/TrackKind.php
+
+		-
+			message: '#^Property App\\Entity\\TrackKind\:\:\$updatedAt type mapping mismatch\: property can contain DateTimeImmutable\|null but database expects DateTimeImmutable\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/TrackKind.php
+
+		-
+			message: '#^Property App\\Entity\\TrackKind\:\:\$validated type mapping mismatch\: database can contain bool\|null but property expects bool\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/TrackKind.php
+
+		-
+			message: '#^Property App\\Entity\\TrackTag\:\:\$createdAt type mapping mismatch\: property can contain DateTimeImmutable\|null but database expects DateTimeImmutable\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/TrackTag.php
+
+		-
+			message: '#^Property App\\Entity\\TrackTag\:\:\$disabled type mapping mismatch\: database can contain bool\|null but property expects bool\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/TrackTag.php
+
+		-
+			message: '#^Property App\\Entity\\TrackTag\:\:\$name type mapping mismatch\: property can contain string\|null but database expects string\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/TrackTag.php
+
+		-
+			message: '#^Property App\\Entity\\TrackTag\:\:\$updatedAt type mapping mismatch\: property can contain DateTimeImmutable\|null but database expects DateTimeImmutable\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/TrackTag.php
+
+		-
+			message: '#^Property App\\Entity\\TrackTag\:\:\$validated type mapping mismatch\: database can contain bool\|null but property expects bool\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/TrackTag.php
+
+		-
+			message: '#^Property App\\Entity\\User\:\:\$createdAt type mapping mismatch\: property can contain DateTimeImmutable\|null but database expects DateTimeImmutable\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/User.php
+
+		-
+			message: '#^Property App\\Entity\\User\:\:\$disabled type mapping mismatch\: database can contain bool\|null but property expects bool\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/User.php
+
+		-
+			message: '#^Property App\\Entity\\User\:\:\$email type mapping mismatch\: property can contain string\|null but database expects string\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/User.php
+
+		-
+			message: '#^Property App\\Entity\\User\:\:\$password type mapping mismatch\: property can contain string\|null but database expects string\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/User.php
+
+		-
+			message: '#^Property App\\Entity\\User\:\:\$updatedAt type mapping mismatch\: property can contain DateTimeImmutable\|null but database expects DateTimeImmutable\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/User.php
+
+		-
+			message: '#^Property App\\Entity\\User\:\:\$validated type mapping mismatch\: database can contain bool\|null but property expects bool\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/User.php
+
+		-
+			message: '#^Property App\\Entity\\Year\:\:\$value type mapping mismatch\: property can contain int\|null but database expects int\.$#'
+			identifier: doctrine.columnType
+			count: 1
+			path: src/Entity/Year.php
+
+		-
+			message: '''
+				#^Access to property \$value of deprecated enum Doctrine\\Common\\Collections\\Order\:
+				use \\SortDirection instead$#
+			'''
+			identifier: property.deprecatedEnum
+			count: 3
+			path: src/Repository/TrackRepository.php
+
+		-
+			message: '''
+				#^Fetching class constant Ascending of deprecated enum Doctrine\\Common\\Collections\\Order\:
+				use \\SortDirection instead$#
+			'''
+			identifier: classConstant.deprecatedEnum
+			count: 1
+			path: src/Repository/TrackRepository.php
+
+		-
+			message: '''
+				#^Parameter \$order of method App\\Repository\\TrackRepository\:\:findAdjacentValidatedTrackId\(\) has typehint with deprecated enum Doctrine\\Common\\Collections\\Order\:
+				use \\SortDirection instead$#
+			'''
+			identifier: parameter.deprecatedEnum
+			count: 1
+			path: src/Repository/TrackRepository.php
+
+		-
+			message: '''
+				#^Fetching class constant Ascending of deprecated enum Doctrine\\Common\\Collections\\Order\:
+				use \\SortDirection instead$#
+			'''
+			identifier: classConstant.deprecatedEnum
+			count: 1
+			path: src/Twig/Runtime/TrackPreviewExtensionRuntime.php
+
+		-
+			message: '''
+				#^Fetching class constant Descending of deprecated enum Doctrine\\Common\\Collections\\Order\:
+				use \\SortDirection instead$#
+			'''
+			identifier: classConstant.deprecatedEnum
+			count: 1
+			path: src/Twig/Runtime/TrackPreviewExtensionRuntime.php

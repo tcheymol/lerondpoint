@@ -68,7 +68,10 @@ class TrackType extends AbstractType
         ]);
     }
 
-    /** @param array<string, mixed> $options */
+    /**
+     * @param FormBuilderInterface<Track|null> $builder
+     * @param array<string, mixed>             $options
+     */
     private function buildStep1(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -97,11 +100,13 @@ class TrackType extends AbstractType
         }
 
         $builder->get('attachmentsIds')->addModelTransformer(new CallbackTransformer(
-            fn ($tagsAsArray) => implode(',', $tagsAsArray),
-            fn ($tagsAsString) => explode(',', (string) $tagsAsString)
+            fn (?array $tagsAsArray): string => implode(',', array_filter($tagsAsArray ?? [], is_string(...))),
+            // An empty field must give [], not [''], or the AttachmentOrUrl constraint counts one attachment.
+            fn (?string $tagsAsString): array => array_values(array_filter(explode(',', $tagsAsString ?? ''), static fn (string $id): bool => '' !== $id))
         ));
     }
 
+    /** @param FormBuilderInterface<Track|null> $builder */
     private function buildStep2(FormBuilderInterface $builder): void
     {
         /** @var Track $data */
@@ -191,6 +196,7 @@ class TrackType extends AbstractType
             ]);
     }
 
+    /** @param FormBuilderInterface<Track|null> $builder */
     private function buildStep3(FormBuilderInterface $builder): void
     {
         $builder
@@ -204,6 +210,7 @@ class TrackType extends AbstractType
             ]);
     }
 
+    /** @param FormBuilderInterface<Track|null> $builder */
     private function buildButtons(FormBuilderInterface $builder, int $step): void
     {
         $buttonClasses = 'btn hoverable-light btn-lg mt-3';
