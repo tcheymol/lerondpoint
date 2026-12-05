@@ -1,4 +1,4 @@
-<div class="gallery position-relative h-100" {{ stimulus_controller('gallery')|stimulus_action('gallery', 'prev', 'keydown.left@window')|stimulus_action('gallery', 'next', 'keydown.right@window') }}>
+<div class="gallery position-relative h-100" {{ stimulus_controller('gallery', {zoomHint: 'ZoomHint'|trans})|stimulus_action('gallery', 'prev', 'keydown.left@window')|stimulus_action('gallery', 'next', 'keydown.right@window') }}>
     <ul class="gallery__track list-unstyled m-0 h-100"
         {{ stimulus_target('gallery', 'track') }}
         {{ stimulus_action('gallery', 'sync', 'scroll')|stimulus_action('gallery', 'open', 'click') }}

@@ -5,6 +5,7 @@ import 'photoswipe/dist/photoswipe.min.css';
 // The inline carousel is a CSS scroll-snap track (native swipe). A click on an image opens PhotoSwipe at that image.
 export default class extends Controller {
     static targets = ['track', 'bullet'];
+    static values = { zoomHint: String };
 
     prev(event) {
         if (!ignoreKey(event)) this.scrollTo(this.index - 1);
@@ -30,6 +31,9 @@ export default class extends Controller {
         const pswp = new PhotoSwipe({
             dataSource: images.map(toSlide),
             index: images.indexOf(image),
+        });
+        pswp.on('uiRegister', () => {
+            pswp.ui.registerElement({ name: 'zoom-hint', appendTo: 'root', html: this.zoomHintValue });
         });
         pswp.on('close', () => {
             const slides = [...this.trackTarget.children];
