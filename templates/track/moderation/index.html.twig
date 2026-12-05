@@ -7,12 +7,6 @@
     <div class="row h-100">
         <h1 class="col-12 text-center text-dark mt-3">{{ 'ModerationTitle'|trans }}</h1>
         <div class="col-12 text-center mb-3">
-            <a class="btn btn-danger border-dark hover-underline" href="{{ path('moderation_rejected') }}">
-                {{ 'ModerationShowRejected'|trans }}
-            </a>
-        </div>
-
-        <div class="col-12 text-center mb-3">
             <div class="btn-group" role="group">
                 <a href="{{ path('moderation_index', {filter: 'all'}) }}"
                    class="btn border-dark {{ filter == 'all' ? 'btn-dark text-white' : 'btn-light' }}">
@@ -26,19 +20,22 @@
                    class="btn border-dark {{ filter == 'unassigned' ? 'btn-dark text-white' : 'btn-light' }}">
                     {{ 'ModerationFilterUnassigned'|trans }}
                 </a>
+                <a href="{{ path('moderation_index', {filter: 'rejected'}) }}"
+                   class="btn border-dark {{ filter == 'rejected' ? 'btn-danger' : 'btn-light' }}">
+                    {{ 'ModerationFilterRejected'|trans }}
+                </a>
             </div>
         </div>
 
-        <div class="col-12 col-md-10 offset-md-1 h-100">
-            <div class="col-12 col-md-10 offset-md-1">
-                <div class="row px-3">
-                    {% for track in tracks %}
-                        <div>
-                            {{ include('track/components/_card.html.twig', {track}) }}
-                            {{ include('track/moderation/_assign_dropdown.html.twig', {track, moderators, filter}) }}
-                        </div>
-                    {% endfor %}
-                </div>
+        <div class="col-12">
+            <div class="d-flex flex-wrap justify-content-start px-md-3">
+                {% for track in tracks %}
+                    {% if filter == 'rejected' %}
+                        {{ include('track/components/_card.html.twig', {track}) }}
+                    {% else %}
+                        {{ include('track/components/_card.html.twig', {track, moderators, filter}) }}
+                    {% endif %}
+                {% endfor %}
             </div>
         </div>
     </div>

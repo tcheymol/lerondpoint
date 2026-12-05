@@ -36,8 +36,8 @@ readonly class DisableSubscriber
         if ($args->hasChangedField('disabled') && true === $args->getNewValue('disabled')) {
             $entity->setDisabledBy($user);
         }
-        if ($args->hasChangedField('validated') && true === $args->getNewValue('validated')) {
-            $entity->setValidatedBy($user);
+        if ($args->hasChangedField('validated')) {
+            $entity->setValidatedBy(true === $args->getNewValue('validated') ? $user : null);
         }
 
         $entity->setUpdatedBy($user);

@@ -38,7 +38,7 @@ class ModerationController extends AbstractController
         }
 
         return $this->render('track/moderation/index.html.twig', [
-            'tracks' => $provider->provideToModerate($assignee, $unassigned),
+            'tracks' => 'rejected' === $filter ? $provider->provideRejected() : $provider->provideToModerate($assignee, $unassigned),
             'moderators' => $userRepository->findModerators(),
             'filter' => $filter,
         ]);
@@ -71,14 +71,6 @@ class ModerationController extends AbstractController
         $this->addFlash('success', 'TrackAssigned');
 
         return $this->redirectToRoute('moderation_index', ['filter' => $request->request->get('filter', 'all')]);
-    }
-
-    #[Route('/moderation/rejected', name: 'moderation_rejected', methods: ['GET'])]
-    public function rejected(TrackProvider $provider): Response
-    {
-        return $this->render('track/moderation/rejected.html.twig', [
-            'tracks' => $provider->provideRejected(),
-        ]);
     }
 
     #[Route('/moderation/{id<\d+>}', name: 'moderate_track', methods: ['GET'])]

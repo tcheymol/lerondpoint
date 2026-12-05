@@ -1,7 +1,7 @@
 {% set assignedTo = track.assignedTo %}
 {% set isAssignedToMe = assignedTo and assignedTo.id == app.user.id %}
 
-<form method="post" action="{{ path('moderate_track_assign', {id: track.id}) }}" class="d-flex align-items-center gap-2 mt-2">
+<form method="post" action="{{ path('moderate_track_assign', {id: track.id}) }}" class="d-flex flex-wrap align-items-center gap-2">
     <input type="hidden" name="filter" value="{{ filter|default('all') }}">
 
     {% if is_granted('ROLE_ADMIN') %}
@@ -25,13 +25,4 @@
         {% endif %}
     {% endif %}
 
-    {% if assignedTo %}
-        {% if isAssignedToMe %}
-            <span class="badge bg-primary border border-dark text-white">{{ assignedTo.username ?? assignedTo.email }}</span>
-        {% else %}
-            <span class="badge bg-warning border border-dark text-dark">{{ assignedTo.username ?? assignedTo.email }}</span>
-        {% endif %}
-    {% else %}
-        <span class="badge bg-secondary border border-dark text-white">{{ 'ModerationFilterUnassigned'|trans }}</span>
-    {% endif %}
 </form>

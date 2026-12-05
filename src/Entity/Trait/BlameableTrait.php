@@ -142,6 +142,7 @@ trait BlameableTrait
     {
         $this->setRejected(false);
         $this->setValidated(true);
+        $this->rejectedBy = null;
 
         return $this;
     }
@@ -180,6 +181,7 @@ trait BlameableTrait
     {
         $this->setRejected(true);
         $this->setValidated(false);
+        $this->validatedBy = null;
 
         return $this;
     }

@@ -69,6 +69,7 @@ Description: Description
 Disabled At: Désactivé le
 Disabled By: Désactivé par
 Disabled: Désactivé
+DoubleTapToZoom: Appuyez 2 fois pour zoomer
 Droms: DROMS
 DropFiles: déposer vos documents
 DropNewTrack: Déposer une nouvelle trace
@@ -132,12 +133,10 @@ Metropolis: Métropole
 Misc: Divers
 Moderation: Modération
 ModerationTitle: Traces en attente de modération
-ModerationShowRejected: Voir les traces refusées
-ModerationRejectedTitle: Traces refusées
-ModerationBackToPending: Retour aux traces en attente
 ModerationFilterAll: Toutes
 ModerationFilterMe: À moi
 ModerationFilterUnassigned: Non assignées
+ModerationFilterRejected: Refusées
 ModerationAssignTo: Affecter à
 ModerationUnassign: Désaffecter
 ModerationAssignMe: M'affecter
