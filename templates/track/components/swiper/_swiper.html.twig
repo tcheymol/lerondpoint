@@ -8,6 +8,9 @@
             </div>
         {% endfor %}
     </div>
+    <div class="d-md-none position-absolute bottom-0 start-50 translate-middle-x mb-5 px-2 py-1 rounded bg-dark bg-opacity-75 text-white small pe-none z-1">
+        {{ 'DoubleTapToZoom'|trans }}
+    </div>
     {% if track.multipleAttachments %}
         <div class="swiper-button-next"></div>
         <div class="swiper-button-prev"></div>
