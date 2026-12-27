@@ -2,6 +2,7 @@
 
 namespace App\Tests\Functional;
 
+use App\Entity\Attachment;
 use App\Entity\FeatureToggle;
 use App\Entity\Track;
 use App\Repository\TrackRepository;
@@ -53,6 +54,55 @@ class TrackCreationTest extends AuthenticatedWebTestCase
         // The session no longer holds the draft: a stranger cannot read the pending image.
         $this->client?->restart();
         $this->request('GET', '/attachment/'.$attachmentId.'/small');
+        $this->assertResponseRedirects('http://localhost/login');
+    }
+
+    public function testAnonymousChangesCoverAndOrderOfItsOwnDraftOnly(): void
+    {
+        $first = $this->uploadImage();
+        $second = $this->uploadImage();
+        $foreign = $this->uploadImage();
+        $crawler = $this->request('GET', '/track/new/1');
+        $this->assertNotNull($crawler);
+        $this->client?->submit($crawler->filter('form[name=track]')->form(), [
+            'track[name]' => 'Deux images',
+            'track[attachmentsIds]' => $first.','.$second,
+            'track[captcha]' => 'test',
+        ]);
+        $this->assertResponseRedirects('/track/new/2');
+        $url = '/track/'.$this->findTrack('Deux images')->getId();
+
+        $this->request('GET', $url.'/update_cover?newCoverId='.$second);
+        $this->assertResponseIsSuccessful();
+        $track = $this->findTrack('Deux images');
+        $this->assertSame($second, $track->getCoverAttachment()?->getId());
+
+        // An attachment of another track cannot become the cover.
+        $this->request('GET', $url.'/update_cover?newCoverId='.$foreign);
+        $track = $this->findTrack('Deux images');
+        $this->assertSame($second, $track->getCoverAttachment()?->getId());
+
+        $this->request('GET', $url.'/reorder_attachments');
+        $this->assertResponseIsSuccessful();
+        $this->request('POST', $url.'/reorder_attachments', ['positions' => $first.','.$second, 'step' => '2']);
+        $this->assertResponseRedirects('/track/new/2');
+        $ids = $this->findTrack('Deux images')->sortAttachments()->map(static fn (Attachment $a) => $a->getId())->toArray();
+        $this->assertSame([$first, $second], $ids);
+
+        // Once published, the track is no longer editable, even if its id is still in the session.
+        $this->findTrack('Deux images')->setDraft(false);
+        $this->getEntityManager()->flush();
+        $this->request('GET', $url.'/update_cover');
+        $this->assertResponseRedirects('http://localhost/login');
+
+        $this->findTrack('Deux images')->setDraft(true);
+        $this->getEntityManager()->flush();
+        $this->client?->restart();
+        foreach (['/update_cover', '/reorder_attachments'] as $path) {
+            $this->request('GET', $url.$path);
+            $this->assertResponseRedirects('http://localhost/login');
+        }
+        $this->request('POST', $url.'/reorder_attachments', ['positions' => $second.','.$first]);
         $this->assertResponseRedirects('http://localhost/login');
     }
 

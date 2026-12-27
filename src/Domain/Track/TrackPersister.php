@@ -4,11 +4,11 @@ namespace App\Domain\Track;
 
 use App\Domain\Moderation\ModerationMailer;
 use App\Domain\Security\SessionAwareTrait;
+use App\Entity\Attachment;
 use App\Entity\Track;
 use App\Entity\User;
 use App\Form\Model\RejectTrack;
 use App\Form\TrackType;
-use App\Repository\AttachmentRepository;
 use App\Repository\TrackRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -26,7 +26,6 @@ readonly class TrackPersister
         private RequestStack $requestStack,
         private TrackRepository $trackRepository,
         private AuthorizationCheckerInterface $authorizationChecker,
-        private AttachmentRepository $attachmentRepository,
         private Security $security,
         private ModerationMailer $moderationMailer,
     ) {
@@ -130,7 +129,7 @@ readonly class TrackPersister
             return;
         }
 
-        $cover = $this->attachmentRepository->find($newCoverId);
+        $cover = $track->getAttachments()->findFirst(static fn (int $key, Attachment $a) => $a->getId() === $newCoverId);
         if ($cover) {
             $track->setCoverAttachment($cover);
             $this->em->flush();
