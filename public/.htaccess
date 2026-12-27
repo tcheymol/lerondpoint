@@ -1,0 +1,2 @@
+# Apache (AlternC): send every request that does not match a file to the Symfony front controller.
+FallbackResource /index.php
