@@ -57,6 +57,21 @@ class TrackCreationTest extends AuthenticatedWebTestCase
         $this->assertResponseRedirects('http://localhost/login');
     }
 
+    public function testUploaderSeesAndDeletesItsImageBeforeTheTrackIsSaved(): void
+    {
+        $url = '/attachment/'.$this->uploadImage().'/small';
+        $otherId = $this->uploadImage();
+
+        $this->request('GET', $url);
+        $this->assertResponseIsSuccessful();
+        $this->request('GET', '/attachments/'.$otherId.'/delete');
+        $this->assertResponseRedirects('/attachments/previews?ids=');
+
+        $this->client?->restart();
+        $this->request('GET', $url);
+        $this->assertResponseRedirects('http://localhost/login');
+    }
+
     public function testAnonymousChangesCoverAndOrderOfItsOwnDraftOnly(): void
     {
         $first = $this->uploadImage();

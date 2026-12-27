@@ -23,6 +23,10 @@ class AttachmentController extends AbstractController
         /** @var UploadedFile $file */
         $file = $request->files->get('file');
         $attachment = $helper->createAttachment($file);
+        if ($attachment) {
+            $session = $request->getSession();
+            $session->set('uploaded-attachment-ids', [...(array) $session->get('uploaded-attachment-ids', []), $attachment->getId()]);
+        }
 
         return $this->json(['id' => $attachment?->getId()]);
     }
